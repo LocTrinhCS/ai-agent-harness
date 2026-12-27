@@ -3,12 +3,10 @@
 .env.*
 !.env.example
 
-# OS
+# OS & Editors
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
-
-# Editors / IDEs
 .vscode/
 .idea/
 *.swp
@@ -20,9 +18,20 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
-
-# Node / TypeScript
-node_modules/
+*.egg-info/
 dist/
 build/
-*.log
+
+# Go
+*.exe
+*.test
+*.out
+go/bin/
+
+# Java
+java/target/
+java/build/
+java/out/
+*.class
+*.jar
+*.war
