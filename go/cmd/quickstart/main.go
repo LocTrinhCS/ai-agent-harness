@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/LocTrinhCS/agent-harness/go/pkg/harness"
+	"github.com/LocTrinhCS/ai-agent-harness/go/pkg/harness"
 )
 
 func resolveSkillsDir() string {

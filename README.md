@@ -1,6 +1,6 @@
-# agent-harness
+# ai-agent-harness
 
-[![CI](https://github.com/LocTrinhCS/agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/LocTrinhCS/agent-harness/actions/workflows/ci.yml)
+[![CI](https://github.com/LocTrinhCS/ai-agent-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/LocTrinhCS/ai-agent-harness/actions/workflows/ci.yml)
 
 A minimal, zero-dependency **AI Agent Harness** for developers implemented idiomatically in **Python**, **Go**, and **Java** with one unified architecture.
 

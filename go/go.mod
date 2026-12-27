@@ -1,3 +1,3 @@
-module github.com/LocTrinhCS/agent-harness/go
+module github.com/LocTrinhCS/ai-agent-harness/go
 
 go 1.22

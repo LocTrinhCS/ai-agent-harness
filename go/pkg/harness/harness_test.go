@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/LocTrinhCS/agent-harness/go/pkg/harness"
+	"github.com/LocTrinhCS/ai-agent-harness/go/pkg/harness"
 )
 
 type forcedToolModel struct {
