@@ -3,13 +3,16 @@ GO ?= go
 JAVAC ?= javac
 JAVA ?= java
 
-.PHONY: test-python test-go test-java demo-python demo-go demo-java test-all
+.PHONY: test-python test-go test-java demo-python demo-mcp demo-go demo-java test-all
 
 test-python:
 	PYTHONPATH=python/src $(PYTHON) -m unittest discover -s python/tests -v
 
 demo-python:
 	PYTHONPATH=python/src $(PYTHON) python/examples/quickstart.py
+
+demo-mcp:
+	PYTHONPATH=python/src $(PYTHON) python/examples/mcp_software_agent.py
 
 test-go:
 	cd go && $(GO) test -v ./...

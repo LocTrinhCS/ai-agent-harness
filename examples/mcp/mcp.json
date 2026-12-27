@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dev-tools": {
+      "command": "python3",
+      "args": ["examples/mcp/dev_tools_server.py", "--root", "."],
+      "description": "Local zero-dependency software-engineering MCP server (git, search, snippet reader, TODO scanner)"
+    }
+  }
+}

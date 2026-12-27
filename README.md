@@ -12,8 +12,8 @@ Every language implementation provides the exact same 5 building blocks:
 
 | Primitive | Purpose | Built-in Example |
 |---|---|---|
-| **MCP** | JSON-RPC 2.0 tool registry (`tools/list`, `tools/call`) for external/local tool servers | In-memory MCP server + `echo` / `repo_info` tools |
-| **Skills** | Markdown (`SKILL.md`) instruction packs with frontmatter triggers injected dynamically into context | [`examples/skills/code-review/SKILL.md`](examples/skills/code-review/SKILL.md), [`sql-safety/SKILL.md`](examples/skills/sql-safety/SKILL.md) |
+| **MCP** | JSON-RPC 2.0 tool registry (`tools/list`, `tools/call`) + runnable stdio software-tools server | [`examples/mcp/dev_tools_server.py`](examples/mcp/dev_tools_server.py) (`git_status`, `git_diff_summary`, `search_code`, `read_snippet`, `list_todos`) |
+| **Skills** | Best-practice `SKILL.md` packs with frontmatter triggers & progressive-disclosure `references/` | [`code-review`](examples/skills/code-review/SKILL.md), [`sql-safety`](examples/skills/sql-safety/SKILL.md), [`debugging`](examples/skills/debugging/SKILL.md), [`git-commit`](examples/skills/git-commit/SKILL.md) |
 | **Guardrails** | Composable input, tool, and output safety checks returning `{allowed, rule, reason}` | Secret leak blocker, max-length check, tool allowlist |
 | **Hooks** | Lifecycle event bus (`before_run`, `before_tool`, `after_tool`, `after_run`, `on_guardrail_block`) | Audit logger & execution latency tracker |
 | **Plugins** | Modular bundles (`register(harness)`) packaging tools, skills, guardrails, and hooks together | `AuditPlugin` / `DevToolsPlugin` |
@@ -36,19 +36,28 @@ User Input
   └─► [Hook: after_run] ──► AgentResponse
 ```
 
-See [spec/architecture.md](spec/architecture.md) for the full cross-language contract.
+See [spec/architecture.md](spec/architecture.md) for the cross-language contract and [docs/CONVENTIONS.md](docs/CONVENTIONS.md) + [AGENTS.md](AGENTS.md) for Markdown, `SKILL.md`, and MCP best practices.
 
 ## Repository Layout
 
 ```text
 .
+├── AGENTS.md                  # Root AI coding agent instructions (best-practice entry point)
+├── docs/
+│   └── CONVENTIONS.md         # Conventions for AGENTS.md, SKILL.md, and software MCP tools
 ├── spec/
 │   └── architecture.md        # Shared cross-language harness & MCP contract
 ├── examples/
-│   └── skills/                # Shared SKILL.md bundles loaded by Python, Go & Java
-│       ├── code-review/SKILL.md
+│   ├── mcp/                   # Runnable JSON-RPC 2.0 software-engineering MCP stdio server
+│   │   ├── dev_tools_server.py
+│   │   ├── mcp.json
+│   │   └── README.md
+│   └── skills/                # Best-practice SKILL.md packs (with progressive-disclosure refs)
+│       ├── code-review/       # SKILL.md + references/security-checklist.md
+│       ├── debugging/SKILL.md
+│       ├── git-commit/SKILL.md
 │       └── sql-safety/SKILL.md
-├── python/                    # Python 3.10+ (zero external deps)
+├── python/                    # Python 3.10+ (zero external deps + stdio MCP demo)
 ├── go/                        # Go 1.22+ (zero external deps)
 ├── java/                      # Java 17+ (zero external deps + pom.xml)
 ├── .github/workflows/ci.yml   # 3-language CI (Python + Go + Java)
@@ -61,6 +70,7 @@ See [spec/architecture.md](spec/architecture.md) for the full cross-language con
 
 ```bash
 PYTHONPATH=python/src python3 python/examples/quickstart.py
+PYTHONPATH=python/src python3 python/examples/mcp_software_agent.py
 PYTHONPATH=python/src python3 -m unittest discover -s python/tests -v
 ```
 
